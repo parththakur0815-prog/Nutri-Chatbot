@@ -15,7 +15,7 @@ from logs import setup_logger
 
 logger = setup_logger(__name__)
 
-app = Flask(__name__, template_folder='templates', static_folder='static')
+app = Flask(__name__, template_folder='../frontend', static_folder='../frontend', static_url_path='/')
 app.secret_key = 'nutri-chatbot-secret-key-2024'
 CORS(app)
 
