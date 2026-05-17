@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Nutri-Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🍎 Nutri-Chatbot</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/profile" class="nav-link active">Profile</a>
+                <a href="/recommendations" class="nav-link">Recommendations</a>
+                <a href="/tracker" class="nav-link">Tracker</a>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="profile-page">
+                <h2>Your Profile</h2>
+
+                <div class="profile-grid">
+                    <!-- Profile Information Card -->
+                    <div class="card profile-card">
+                        <h3>Profile Information</h3>
+                        <div id="profileInfo" class="profile-info">
+                            <p>Loading profile...</p>
+                        </div>
+                    </div>
+
+                    <!-- Update Profile Form -->
+                    <div class="card">
+                        <h3>Update Profile</h3>
+                        <form id="updateProfileForm">
+                            <div class="form-group">
+                                <label for="updateHeight">Height (cm)</label>
+                                <input type="number" id="updateHeight" name="height" min="50" max="250" step="0.1">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="updateWeight">Weight (kg)</label>
+                                <input type="number" id="updateWeight" name="weight" min="20" max="300" step="0.1">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="updateAge">Age</label>
+                                <input type="number" id="updateAge" name="age" min="1" max="120">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Update Profile</button>
+                        </form>
+                        <div id="updateMessage" class="message"></div>
+                    </div>
+                </div>
+
+                <!-- Health Metrics -->
+                <div class="card mt-4">
+                    <h3>Health Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="metric-label">BMI</span>
+                            <span id="metricBMI" class="metric-value">--</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Status</span>
+                            <span id="metricStatus" class="metric-value">--</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Daily Calories</span>
+                            <span id="metricCalories" class="metric-value">--</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Diet Type</span>
+                            <span id="metricDiet" class="metric-value">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMI Information -->
+                <div class="card mt-4">
+                    <h3>Understanding BMI</h3>
+                    <div class="bmi-guide">
+                        <p><strong>Underweight:</strong> BMI below 18.5</p>
+                        <p><strong>Normal Weight:</strong> BMI 18.5 - 24.9</p>
+                        <p><strong>Overweight:</strong> BMI 25 - 29.9</p>
+                        <p><strong>Obese:</strong> BMI 30 and above</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Nutri-Chatbot. Your personal nutrition companion.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!await checkSession()) {
+                window.location.href = '/';
+                return;
+            }
+            loadProfile();
+        });
+
+        document.getElementById('updateProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await updateProfile();
+        });
+    </script>
+</body>
+</html>

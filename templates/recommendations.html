@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations - Nutri-Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🍎 Nutri-Chatbot</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="/recommendations" class="nav-link active">Recommendations</a>
+                <a href="/tracker" class="nav-link">Tracker</a>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h2>Personalized Diet Recommendations</h2>
+
+            <!-- Recommendation Card -->
+            <div id="recommendationContainer" class="recommendation-container">
+                <p>Loading your recommendations...</p>
+            </div>
+
+            <!-- Nutrition Tips -->
+            <div class="card mt-4">
+                <h3>Nutrition Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <span class="tip-icon">💧</span>
+                        <h4>Stay Hydrated</h4>
+                        <p>Drink at least 8-10 glasses of water daily to maintain good hydration and support metabolism.</p>
+                    </div>
+                    <div class="tip">
+                        <span class="tip-icon">⏰</span>
+                        <h4>Regular Meal Times</h4>
+                        <p>Eat at regular intervals to maintain stable blood sugar levels and energy throughout the day.</p>
+                    </div>
+                    <div class="tip">
+                        <span class="tip-icon">🥗</span>
+                        <h4>Balanced Diet</h4>
+                        <p>Include proteins, carbohydrates, and healthy fats in each meal for optimal nutrition.</p>
+                    </div>
+                    <div class="tip">
+                        <span class="tip-icon">🏃</span>
+                        <h4>Regular Exercise</h4>
+                        <p>Combine diet with regular physical activity for best results and overall health.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Groups Guide -->
+            <div class="card mt-4">
+                <h3>Food Groups Guide</h3>
+                <div class="food-groups">
+                    <div class="food-group">
+                        <h4>Proteins</h4>
+                        <p><strong>Vegetarian:</strong> Lentils, chickpeas, tofu, paneer, nuts, seeds</p>
+                        <p><strong>Non-Vegetarian:</strong> Chicken, fish, eggs, lean beef, turkey</p>
+                    </div>
+                    <div class="food-group">
+                        <h4>Carbohydrates</h4>
+                        <p>Brown rice, whole wheat bread, oats, sweet potatoes, legumes</p>
+                    </div>
+                    <div class="food-group">
+                        <h4>Vegetables</h4>
+                        <p>Spinach, broccoli, cauliflower, carrots, green beans, mushrooms</p>
+                    </div>
+                    <div class="food-group">
+                        <h4>Healthy Fats</h4>
+                        <p>Olive oil, almonds, avocado, coconut oil, omega-3 rich foods</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMI Categories -->
+            <div class="card mt-4">
+                <h3>BMI Categories & Recommendations</h3>
+                <table class="bmi-table">
+                    <tr>
+                        <th>BMI Range</th>
+                        <th>Category</th>
+                        <th>Recommendation</th>
+                    </tr>
+                    <tr>
+                        <td>&lt; 18.5</td>
+                        <td>Underweight</td>
+                        <td>Focus on weight gain with calorie-rich, nutritious foods</td>
+                    </tr>
+                    <tr>
+                        <td>18.5 - 24.9</td>
+                        <td>Normal Weight</td>
+                        <td>Maintain with balanced diet and regular exercise</td>
+                    </tr>
+                    <tr>
+                        <td>25 - 29.9</td>
+                        <td>Overweight</td>
+                        <td>Work on weight loss with controlled portions and exercise</td>
+                    </tr>
+                    <tr>
+                        <td>30+</td>
+                        <td>Obese</td>
+                        <td>Consult healthcare provider and follow structured diet plan</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Daily Nutrition Breakdown -->
+            <div class="card mt-4">
+                <h3>Ideal Daily Nutrition Breakdown</h3>
+                <div class="nutrition-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Proteins</span>
+                        <span class="breakdown-percent">30%</span>
+                        <p>Essential for muscle growth and repair</p>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Carbohydrates</span>
+                        <span class="breakdown-percent">45%</span>
+                        <p>Primary energy source for daily activities</p>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Fats</span>
+                        <span class="breakdown-percent">25%</span>
+                        <p>Important for hormone and vitamin absorption</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Nutri-Chatbot. Your personal nutrition companion.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!await checkSession()) {
+                window.location.href = '/';
+                return;
+            }
+            loadRecommendations();
+        });
+    </script>
+</body>
+</html>

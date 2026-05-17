@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri-Chatbot - Daily Nutrition Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🍎 Nutri-Chatbot</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="/recommendations" class="nav-link">Recommendations</a>
+                <a href="/tracker" class="nav-link">Tracker</a>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="container">
+                <div class="welcome-content">
+                    <h1>Welcome to Nutri-Chatbot</h1>
+                    <p>Track your daily nutrition and get personalized diet recommendations based on your health profile</p>
+                    <div class="features">
+                        <div class="feature-box">
+                            <span class="feature-icon">📊</span>
+                            <h3>Track Nutrition</h3>
+                            <p>Log meals and track daily calorie intake</p>
+                        </div>
+                        <div class="feature-box">
+                            <span class="feature-icon">🎯</span>
+                            <h3>Personalized Goals</h3>
+                            <p>Get recommendations based on your weight and height</p>
+                        </div>
+                        <div class="feature-box">
+                            <span class="feature-icon">🥗</span>
+                            <h3>Diet Plans</h3>
+                            <p>Choose between vegetarian and non-vegetarian plans</p>
+                        </div>
+                        <div class="feature-box">
+                            <span class="feature-icon">💪</span>
+                            <h3>Health Insights</h3>
+                            <p>Weekly summaries and progress tracking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started Section -->
+        <section class="getting-started">
+            <div class="container">
+                <h2>Get Started Today</h2>
+                <div class="getting-started-content">
+                    <div class="getting-started-form">
+                        <h3>Create Your Profile</h3>
+                        <form id="registrationForm">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">Age *</label>
+                                    <input type="number" id="age" name="age" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender *</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="M">Male</option>
+                                        <option value="F">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="height">Height (cm) *</label>
+                                    <input type="number" id="height" name="height" min="50" max="250" step="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight">Weight (kg) *</label>
+                                    <input type="number" id="weight" name="weight" min="20" max="300" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dietary_pref">Diet Preference *</label>
+                                <select id="dietary_pref" name="dietary_pref" required>
+                                    <option value="">Select Diet Type</option>
+                                    <option value="Veg">Vegetarian</option>
+                                    <option value="Non-Veg">Non-Vegetarian</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Create Profile & Get Started</button>
+                        </form>
+                        <div id="registrationMessage" class="message"></div>
+                    </div>
+
+                    <div class="getting-started-benefits">
+                        <h3>Why Nutri-Chatbot?</h3>
+                        <ul class="benefits-list">
+                            <li>✓ Simple and intuitive interface</li>
+                            <li>✓ Personalized nutrition recommendations</li>
+                            <li>✓ Track weight loss or gain progress</li>
+                            <li>✓ Detailed meal logging</li>
+                            <li>✓ Weekly nutrition summaries</li>
+                            <li>✓ Vegetarian & Non-Veg diet options</li>
+                            <li>✓ Based on your BMI and health goals</li>
+                            <li>✓ Free to use anytime, anywhere</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Create Profile</h4>
+                        <p>Enter your name, age, height, weight, and diet preference</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Get Recommendations</h4>
+                        <p>Receive personalized diet plans based on your BMI</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Log Meals</h4>
+                        <p>Track what you eat throughout the day</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Monitor Progress</h4>
+                        <p>View weekly summaries and adjust your diet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Nutri-Chatbot. Your personal nutrition companion. | Helping you live healthier!</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await registerUser();
+        });
+    </script>
+</body>
+</html>
